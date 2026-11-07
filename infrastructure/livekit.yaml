@@ -1,0 +1,37 @@
+# Tandem LiveKit template.
+# Do not place real secrets in this file. Run ./render-config.sh to produce
+# livekit.generated.yaml from the values in .env. Docker Compose mounts the
+# generated file.
+
+port: 7880
+
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: ${LIVEKIT_USE_EXTERNAL_IP}
+  __NODE_IP_LINE__
+
+redis:
+  address: redis:6379
+  password: ${REDIS_PASSWORD}
+
+turn:
+  enabled: true
+  udp_port: 3478
+  relay_range_start: 50101
+  relay_range_end: 50200
+
+keys:
+  "${LIVEKIT_API_KEY}": "${LIVEKIT_API_SECRET}"
+
+room:
+  auto_create: true
+  empty_timeout: 300
+  departure_timeout: 20
+  max_participants: 2
+
+logging:
+  level: info
+  json: true
+  sample: false

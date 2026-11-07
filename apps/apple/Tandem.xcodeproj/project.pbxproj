@@ -1,0 +1,1034 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BAA7ABDEE87654394A88126 /* JoinRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B943F029BDF2A4EC3A40F2 /* JoinRoomViewModel.swift */; };
+		0D61B68E58CE7828D77A5BA7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B9F356FDB5A2731D9C228C /* AppModel.swift */; };
+		0D768679AD2D7FC3F06C1B2E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EEB63359260FCDF647152BBE /* PrivacyInfo.xcprivacy */; };
+		0DD1C486A98C3795449ADBCC /* TandemComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954E803340A6AB1858FCB87D /* TandemComponents.swift */; };
+		0E7CF342E5D8CAE52AFF6ECC /* IdentityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274D6D813DBA56491AE7E6F8 /* IdentityService.swift */; };
+		14342C0FD17CAFC74D4893DC /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F212D27F13E8B02C89BE0D94 /* APIClient.swift */; };
+		17E49C5ACA5F15C7D531CC74 /* TandemApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3446FFD0E66EF8EBA7B05216 /* TandemApp.swift */; };
+		18C738339456D033F9F2B5E0 /* PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7A1F9DAF392B372D3CFB42 /* PermissionService.swift */; };
+		1E3B0926A5DF94C54CB2F01F /* JoinRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B943F029BDF2A4EC3A40F2 /* JoinRoomViewModel.swift */; };
+		20DDD402CDE80FA14673CA13 /* TandemModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4B80B595F0D13B25367B22 /* TandemModels.swift */; };
+		230834D4A0499C945C933331 /* ParticipantsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CF0EAB165217F8CA2DB3C8 /* ParticipantsSheet.swift */; };
+		26956DD8E5316F7ED281CDBC /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF608A771ABBAD850DF750D /* RootView.swift */; };
+		28EE1598EA4176C7FDFBE369 /* MacRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DB7457B0EA7EA2738DC73A /* MacRoomView.swift */; };
+		308E05C6F1C2DEE503804300 /* VideoStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5E67A9E081D3F2659EAA2 /* VideoStageView.swift */; };
+		33472D0A1BC5C7FB82B4F01F /* CreateRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E9E485DB4E6D9EEDE190DE /* CreateRoomViewModel.swift */; };
+		3AB289A3B53FA2B548F7CCA0 /* RoomDelegateProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C18D6B64E51749BC3E49B7 /* RoomDelegateProxy.swift */; };
+		41319BC7759C3B4495D61E7C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF608A771ABBAD850DF750D /* RootView.swift */; };
+		41EB0AA67A1DD6725645C35A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42191D9CE5813453F09D5480 /* SettingsView.swift */; };
+		4508A1A1DA684B0A7BC53180 /* CreateRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E9E485DB4E6D9EEDE190DE /* CreateRoomViewModel.swift */; };
+		45A852F3F3EBA32201CFC5B0 /* CreateRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E9E485DB4E6D9EEDE190DE /* CreateRoomViewModel.swift */; };
+		45F0DB583F7FBB769EBFD835 /* RoomDiagnosticsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 879594D340669E2234833ECC /* RoomDiagnosticsSheet.swift */; };
+		46BE4043028DAEFFB8AFD21A /* RoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9844D4C0BF48E533A717D5D /* RoomViewModel.swift */; };
+		4A83FEB3E580DBF66DBC6299 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F212D27F13E8B02C89BE0D94 /* APIClient.swift */; };
+		50646415FF983A61B472598F /* TandemModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4B80B595F0D13B25367B22 /* TandemModels.swift */; };
+		52E8C5A26EFDDD6DE4CF485A /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F212D27F13E8B02C89BE0D94 /* APIClient.swift */; };
+		5385A68C4060C1BF225C7849 /* RoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9844D4C0BF48E533A717D5D /* RoomViewModel.swift */; };
+		55D661962FFE88318A519E6E /* MacScreenCaptureController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07688EC4E95E1B7999493696 /* MacScreenCaptureController.swift */; };
+		5BBB58426C344CE25235B7F3 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21BB2C39F238CF364611B0B6 /* SampleHandler.swift */; };
+		5BD82283CA235D29F4272E6F /* TandemApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3446FFD0E66EF8EBA7B05216 /* TandemApp.swift */; };
+		5CE2491E1DED21A9243BE48D /* MacSourcePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E9A917956372BDB771AC4C /* MacSourcePickerView.swift */; };
+		5DE867013B599F024121334B /* JoinRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15DE2D401D2F194722EF9996 /* JoinRoomView.swift */; };
+		60492B4B2908BA34CF36C757 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D412E8E7575E5F51FEFFD98 /* DiagnosticsView.swift */; };
+		624BFE7D5ABB7F4A17AAE710 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7E64672ACAECB577E8FEC0E8 /* PrivacyInfo.xcprivacy */; };
+		68B432A4BDDADCAE7E8C7CDC /* IOSScreenCaptureController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8773AE152C74B23974C3BB /* IOSScreenCaptureController.swift */; };
+		69DC82A4D55B93DAEF7B9BBD /* InviteSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 906F4A2F338810CF1AF62575 /* InviteSheet.swift */; };
+		6B0ECCA4D89F55A00E660D64 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1D94CD7B8F33C297E593AE /* AppSettings.swift */; };
+		72C311EBAB973FB7498C9F41 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EEB63359260FCDF647152BBE /* PrivacyInfo.xcprivacy */; };
+		751172616282D86ACA0A6389 /* RoomAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D634604605E6D2A45FF9264 /* RoomAPIService.swift */; };
+		76E82B8B8438284DE600AC53 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3D0F4219FE8FA08730A51597 /* LiveKit */; };
+		7A51A9EFAFB357798D853CA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7BC4606402655342E41640C7 /* Assets.xcassets */; };
+		7AAB26F1B0296B14F2AE176D /* RoomAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D634604605E6D2A45FF9264 /* RoomAPIService.swift */; };
+		7F63F71A2F52A006CC652C1C /* RoomAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D634604605E6D2A45FF9264 /* RoomAPIService.swift */; };
+		80FE058F455DC2E888045835 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42191D9CE5813453F09D5480 /* SettingsView.swift */; };
+		89623C51794EA3805C32D076 /* IOSFullscreenPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DB3D887E43157578F63BCA9 /* IOSFullscreenPlayerView.swift */; };
+		8DAE98F3EB37825715EA9BB6 /* JoinRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B943F029BDF2A4EC3A40F2 /* JoinRoomViewModel.swift */; };
+		935E9DF599C38440787E2421 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = E98476AEC0823DFAEAC091A6 /* LiveKit */; };
+		9AFEC4CD7A5BC36EF9863F7B /* RoomDiagnosticsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 879594D340669E2234833ECC /* RoomDiagnosticsSheet.swift */; };
+		9CA83A1E2C296E81CA8CC919 /* ParticipantsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CF0EAB165217F8CA2DB3C8 /* ParticipantsSheet.swift */; };
+		A354BD765F56CB539358A480 /* CreateRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88BCFC241C46C6B1C5638A01 /* CreateRoomView.swift */; };
+		A664D0BF68C1A21721B044BA /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1D94CD7B8F33C297E593AE /* AppSettings.swift */; };
+		AC45BF5910D59B736A5BB658 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B9F356FDB5A2731D9C228C /* AppModel.swift */; };
+		ACB6FF1753A5E3D1F0E7A58A /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C456B1047EE6485EE24A83 /* KeychainStore.swift */; };
+		AD382AEFA51728273054B38C /* ChatPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 198D4F078D2159BF37FF75D5 /* ChatPanel.swift */; };
+		AD48FB957028BFB406759C22 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C456B1047EE6485EE24A83 /* KeychainStore.swift */; };
+		ADDD8DC0E184FC26898FD8C4 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = 32092C83C9B6A59C2EFD2A8B /* LiveKit */; };
+		B0038A50011549E269CDF9D6 /* InviteSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 906F4A2F338810CF1AF62575 /* InviteSheet.swift */; };
+		BD2F86A0AC2F94F34A75CE0E /* TandemComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954E803340A6AB1858FCB87D /* TandemComponents.swift */; };
+		C142983F9CF2DBA5323E4C31 /* TandemModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4B80B595F0D13B25367B22 /* TandemModels.swift */; };
+		C6D901E10F762626BD927809 /* CreateRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88BCFC241C46C6B1C5638A01 /* CreateRoomView.swift */; };
+		C7EA496765731D230B6D70DE /* TandemTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB389CB7EE9C87F42B032A4 /* TandemTheme.swift */; };
+		CA32863F8EB6C190B46FE688 /* ChatPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 198D4F078D2159BF37FF75D5 /* ChatPanel.swift */; };
+		CA9C2F86E3B388136B10C547 /* JoinRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15DE2D401D2F194722EF9996 /* JoinRoomView.swift */; };
+		CEC886C82503AE0B2D4A368F /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D412E8E7575E5F51FEFFD98 /* DiagnosticsView.swift */; };
+		D5B6514E3048256569327FE1 /* VideoStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5E67A9E081D3F2659EAA2 /* VideoStageView.swift */; };
+		D67D3ACD7AD9B5068D91027E /* RoomDelegateProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C18D6B64E51749BC3E49B7 /* RoomDelegateProxy.swift */; };
+		DDCA09B2D7E9A2F76A809FAB /* PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7A1F9DAF392B372D3CFB42 /* PermissionService.swift */; };
+		E46F24B3BCB18FB1DE29DE58 /* IdentityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274D6D813DBA56491AE7E6F8 /* IdentityService.swift */; };
+		E5AE59674554B35E59ABE540 /* TandemLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FE1CDD615A5E76DF13AD759 /* TandemLogicTests.swift */; };
+		E9C58019648FF3F1D5815FCC /* TandemBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 942AB9883DFE823A921F17A3 /* TandemBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EB0A5637EA7A0DF7077E04D4 /* IOSRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52AC06B57017753179B6FBA1 /* IOSRoomView.swift */; };
+		EE3CACEC2FA9CDF83DB44AE6 /* TandemTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB389CB7EE9C87F42B032A4 /* TandemTheme.swift */; };
+		EF0DAF261C5265F095E43F36 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 35261A9D1C0A03A9638394D0 /* Assets.xcassets */; };
+		F25065E8EA1C11DC57F4FC50 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8FE883BBD5014CBA22BC01 /* HomeView.swift */; };
+		F2A5186C17099D38F4D1F98F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8FE883BBD5014CBA22BC01 /* HomeView.swift */; };
+		F6088E7D72A1FFA41C5F28E6 /* IOSShareIntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECC0E4EB9CC5462D4FE5388 /* IOSShareIntroView.swift */; };
+		F6D11C477FD0418861B40411 /* TandemTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB389CB7EE9C87F42B032A4 /* TandemTheme.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D70162EB4878102E503CFF0A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 65C5B6802EBC009E346053A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 372217D2518076453ED4DB12;
+			remoteInfo = TandemBroadcast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E4CB2818CE8C3B1B4267FA61 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E9C58019648FF3F1D5815FCC /* TandemBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		07688EC4E95E1B7999493696 /* MacScreenCaptureController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacScreenCaptureController.swift; sourceTree = "<group>"; };
+		0D8773AE152C74B23974C3BB /* IOSScreenCaptureController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSScreenCaptureController.swift; sourceTree = "<group>"; };
+		15DE2D401D2F194722EF9996 /* JoinRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinRoomView.swift; sourceTree = "<group>"; };
+		198D4F078D2159BF37FF75D5 /* ChatPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatPanel.swift; sourceTree = "<group>"; };
+		1FB389CB7EE9C87F42B032A4 /* TandemTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemTheme.swift; sourceTree = "<group>"; };
+		21BB2C39F238CF364611B0B6 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		274D6D813DBA56491AE7E6F8 /* IdentityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentityService.swift; sourceTree = "<group>"; };
+		2DB3D887E43157578F63BCA9 /* IOSFullscreenPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSFullscreenPlayerView.swift; sourceTree = "<group>"; };
+		3446FFD0E66EF8EBA7B05216 /* TandemApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemApp.swift; sourceTree = "<group>"; };
+		35261A9D1C0A03A9638394D0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		37DB7457B0EA7EA2738DC73A /* MacRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacRoomView.swift; sourceTree = "<group>"; };
+		397379E1D241D62430D1E597 /* TandemTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TandemTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3EF608A771ABBAD850DF750D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		42191D9CE5813453F09D5480 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		43C64FF0D8828625B9FFA52A /* TandemiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TandemiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		48C456B1047EE6485EE24A83 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		48D5E67A9E081D3F2659EAA2 /* VideoStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoStageView.swift; sourceTree = "<group>"; };
+		4F4B80B595F0D13B25367B22 /* TandemModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemModels.swift; sourceTree = "<group>"; };
+		52AC06B57017753179B6FBA1 /* IOSRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSRoomView.swift; sourceTree = "<group>"; };
+		5A8FE883BBD5014CBA22BC01 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		5D634604605E6D2A45FF9264 /* RoomAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomAPIService.swift; sourceTree = "<group>"; };
+		5FE1CDD615A5E76DF13AD759 /* TandemLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemLogicTests.swift; sourceTree = "<group>"; };
+		7BC4606402655342E41640C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7E64672ACAECB577E8FEC0E8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		879594D340669E2234833ECC /* RoomDiagnosticsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDiagnosticsSheet.swift; sourceTree = "<group>"; };
+		88BCFC241C46C6B1C5638A01 /* CreateRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateRoomView.swift; sourceTree = "<group>"; };
+		89C18D6B64E51749BC3E49B7 /* RoomDelegateProxy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDelegateProxy.swift; sourceTree = "<group>"; };
+		8D412E8E7575E5F51FEFFD98 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
+		906F4A2F338810CF1AF62575 /* InviteSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteSheet.swift; sourceTree = "<group>"; };
+		942AB9883DFE823A921F17A3 /* TandemBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TandemBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		954E803340A6AB1858FCB87D /* TandemComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemComponents.swift; sourceTree = "<group>"; };
+		B7E9E485DB4E6D9EEDE190DE /* CreateRoomViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateRoomViewModel.swift; sourceTree = "<group>"; };
+		C2CF0EAB165217F8CA2DB3C8 /* ParticipantsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantsSheet.swift; sourceTree = "<group>"; };
+		CF1D94CD7B8F33C297E593AE /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		D8E9A917956372BDB771AC4C /* MacSourcePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSourcePickerView.swift; sourceTree = "<group>"; };
+		DE7A1F9DAF392B372D3CFB42 /* PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionService.swift; sourceTree = "<group>"; };
+		DECC0E4EB9CC5462D4FE5388 /* IOSShareIntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSShareIntroView.swift; sourceTree = "<group>"; };
+		E158AFB13B864AA4B8DB366A /* TandemMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TandemMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1B943F029BDF2A4EC3A40F2 /* JoinRoomViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinRoomViewModel.swift; sourceTree = "<group>"; };
+		E9844D4C0BF48E533A717D5D /* RoomViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomViewModel.swift; sourceTree = "<group>"; };
+		E9B9F356FDB5A2731D9C228C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		EEB63359260FCDF647152BBE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F212D27F13E8B02C89BE0D94 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1D9629D15C47BB4EABB320DA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ADDD8DC0E184FC26898FD8C4 /* LiveKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38142C155F72244BC69F40CF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76E82B8B8438284DE600AC53 /* LiveKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD52222A9542D67A1304FB68 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				935E9DF599C38440787E2421 /* LiveKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0351007D223C6D0A1B18E9E5 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C9220EADF1FA3DA92A53B400 /* App */,
+				B931376F10735DE09AB42EBB /* Components */,
+				81D795616324DE01B8A9A5C8 /* DesignSystem */,
+				31C07CCABFD98D2E6E6DF4CF /* Models */,
+				96F54CC8101DC729F2D07503 /* Networking */,
+				779D4F4950E5846ABD8F6928 /* Resources */,
+				61A7BCB5E27D44413CE22897 /* Services */,
+				C120AFF785AB0F92982E6E61 /* ViewModels */,
+				430DB81BE3BBAABAFA781A05 /* Views */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		31C07CCABFD98D2E6E6DF4CF /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4F4B80B595F0D13B25367B22 /* TandemModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3A79B88B28ACD1B95B1F1BDF /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5FE1CDD615A5E76DF13AD759 /* TandemLogicTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		430DB81BE3BBAABAFA781A05 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				88BCFC241C46C6B1C5638A01 /* CreateRoomView.swift */,
+				8D412E8E7575E5F51FEFFD98 /* DiagnosticsView.swift */,
+				5A8FE883BBD5014CBA22BC01 /* HomeView.swift */,
+				15DE2D401D2F194722EF9996 /* JoinRoomView.swift */,
+				42191D9CE5813453F09D5480 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		61A7BCB5E27D44413CE22897 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CF1D94CD7B8F33C297E593AE /* AppSettings.swift */,
+				274D6D813DBA56491AE7E6F8 /* IdentityService.swift */,
+				48C456B1047EE6485EE24A83 /* KeychainStore.swift */,
+				DE7A1F9DAF392B372D3CFB42 /* PermissionService.swift */,
+				89C18D6B64E51749BC3E49B7 /* RoomDelegateProxy.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		779D4F4950E5846ABD8F6928 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EEB63359260FCDF647152BBE /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		81D795616324DE01B8A9A5C8 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				1FB389CB7EE9C87F42B032A4 /* TandemTheme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		8899A373BE7E71FF72FDC4DC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2DB3D887E43157578F63BCA9 /* IOSFullscreenPlayerView.swift */,
+				52AC06B57017753179B6FBA1 /* IOSRoomView.swift */,
+				DECC0E4EB9CC5462D4FE5388 /* IOSShareIntroView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		90B0D721ADB7BDABE34F39FF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				942AB9883DFE823A921F17A3 /* TandemBroadcast.appex */,
+				43C64FF0D8828625B9FFA52A /* TandemiOS.app */,
+				E158AFB13B864AA4B8DB366A /* TandemMac.app */,
+				397379E1D241D62430D1E597 /* TandemTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		96F54CC8101DC729F2D07503 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				F212D27F13E8B02C89BE0D94 /* APIClient.swift */,
+				5D634604605E6D2A45FF9264 /* RoomAPIService.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		98A47B3023AB227190F651F9 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				7BC4606402655342E41640C7 /* Assets.xcassets */,
+				E3DB50E85A54DD4BE09B4CA8 /* Capture */,
+				A5B02E5CFB4CAE5444800434 /* Views */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		9EF7E29F91B2FA5359888E1A /* BroadcastExtension */ = {
+			isa = PBXGroup;
+			children = (
+				7E64672ACAECB577E8FEC0E8 /* PrivacyInfo.xcprivacy */,
+				21BB2C39F238CF364611B0B6 /* SampleHandler.swift */,
+			);
+			path = BroadcastExtension;
+			sourceTree = "<group>";
+		};
+		A5B02E5CFB4CAE5444800434 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				37DB7457B0EA7EA2738DC73A /* MacRoomView.swift */,
+				D8E9A917956372BDB771AC4C /* MacSourcePickerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B4DBF71FB3128126612D5D3C = {
+			isa = PBXGroup;
+			children = (
+				CBFAA543AF1EBF7E79962DD6 /* iOS */,
+				98A47B3023AB227190F651F9 /* macOS */,
+				0351007D223C6D0A1B18E9E5 /* Shared */,
+				3A79B88B28ACD1B95B1F1BDF /* Tests */,
+				90B0D721ADB7BDABE34F39FF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B931376F10735DE09AB42EBB /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				198D4F078D2159BF37FF75D5 /* ChatPanel.swift */,
+				906F4A2F338810CF1AF62575 /* InviteSheet.swift */,
+				C2CF0EAB165217F8CA2DB3C8 /* ParticipantsSheet.swift */,
+				879594D340669E2234833ECC /* RoomDiagnosticsSheet.swift */,
+				954E803340A6AB1858FCB87D /* TandemComponents.swift */,
+				48D5E67A9E081D3F2659EAA2 /* VideoStageView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C120AFF785AB0F92982E6E61 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B7E9E485DB4E6D9EEDE190DE /* CreateRoomViewModel.swift */,
+				E1B943F029BDF2A4EC3A40F2 /* JoinRoomViewModel.swift */,
+				E9844D4C0BF48E533A717D5D /* RoomViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		C9220EADF1FA3DA92A53B400 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E9B9F356FDB5A2731D9C228C /* AppModel.swift */,
+				3EF608A771ABBAD850DF750D /* RootView.swift */,
+				3446FFD0E66EF8EBA7B05216 /* TandemApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CBFAA543AF1EBF7E79962DD6 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				35261A9D1C0A03A9638394D0 /* Assets.xcassets */,
+				9EF7E29F91B2FA5359888E1A /* BroadcastExtension */,
+				CFE569EBD6165252F1F6A715 /* Capture */,
+				8899A373BE7E71FF72FDC4DC /* Views */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		CFE569EBD6165252F1F6A715 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				0D8773AE152C74B23974C3BB /* IOSScreenCaptureController.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		E3DB50E85A54DD4BE09B4CA8 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				07688EC4E95E1B7999493696 /* MacScreenCaptureController.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		372217D2518076453ED4DB12 /* TandemBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A6FB00CB2EA446E0E8A81A7 /* Build configuration list for PBXNativeTarget "TandemBroadcast" */;
+			buildPhases = (
+				3201FC8BBE0D20F2380C3ED5 /* Sources */,
+				FD19BBFF09DEAD31BE708A09 /* Resources */,
+				38142C155F72244BC69F40CF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TandemBroadcast;
+			packageProductDependencies = (
+				3D0F4219FE8FA08730A51597 /* LiveKit */,
+			);
+			productName = TandemBroadcast;
+			productReference = 942AB9883DFE823A921F17A3 /* TandemBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		47A74BA15E163397903DACF5 /* TandemTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE143790CFAB0C07E50FB15E /* Build configuration list for PBXNativeTarget "TandemTests" */;
+			buildPhases = (
+				1C6404EF4251B62437A7EA49 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TandemTests;
+			packageProductDependencies = (
+			);
+			productName = TandemTests;
+			productReference = 397379E1D241D62430D1E597 /* TandemTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4FC12879E0833C3B067AE155 /* TandemiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E0603E49717BF1249BE6C56 /* Build configuration list for PBXNativeTarget "TandemiOS" */;
+			buildPhases = (
+				CA4EF9B035800BE25198FD7D /* Sources */,
+				320D546535AF8D6A4C149081 /* Resources */,
+				1D9629D15C47BB4EABB320DA /* Frameworks */,
+				E4CB2818CE8C3B1B4267FA61 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AEC46F724D9578F60EA2565E /* PBXTargetDependency */,
+			);
+			name = TandemiOS;
+			packageProductDependencies = (
+				32092C83C9B6A59C2EFD2A8B /* LiveKit */,
+			);
+			productName = TandemiOS;
+			productReference = 43C64FF0D8828625B9FFA52A /* TandemiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E4DDE0DC2371B651B11184AC /* TandemMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36A806BF78773E6B586E445C /* Build configuration list for PBXNativeTarget "TandemMac" */;
+			buildPhases = (
+				04C8C378FF4673207110D998 /* Sources */,
+				F6E63BC1A52EB13A080B8FEC /* Resources */,
+				CD52222A9542D67A1304FB68 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TandemMac;
+			packageProductDependencies = (
+				E98476AEC0823DFAEAC091A6 /* LiveKit */,
+			);
+			productName = TandemMac;
+			productReference = E158AFB13B864AA4B8DB366A /* TandemMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		65C5B6802EBC009E346053A9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					372217D2518076453ED4DB12 = {
+						DevelopmentTeam = SQ6Q7KU8F5;
+						ProvisioningStyle = Automatic;
+					};
+					47A74BA15E163397903DACF5 = {
+						DevelopmentTeam = SQ6Q7KU8F5;
+						ProvisioningStyle = Automatic;
+					};
+					4FC12879E0833C3B067AE155 = {
+						DevelopmentTeam = SQ6Q7KU8F5;
+						ProvisioningStyle = Automatic;
+					};
+					E4DDE0DC2371B651B11184AC = {
+						DevelopmentTeam = SQ6Q7KU8F5;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A768536B4BC3573356B3E1E5 /* Build configuration list for PBXProject "Tandem" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				es,
+			);
+			mainGroup = B4DBF71FB3128126612D5D3C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7B90E7A201E78A62FB8537F2 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 90B0D721ADB7BDABE34F39FF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E4DDE0DC2371B651B11184AC /* TandemMac */,
+				4FC12879E0833C3B067AE155 /* TandemiOS */,
+				47A74BA15E163397903DACF5 /* TandemTests */,
+				372217D2518076453ED4DB12 /* TandemBroadcast */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		320D546535AF8D6A4C149081 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF0DAF261C5265F095E43F36 /* Assets.xcassets in Resources */,
+				0D768679AD2D7FC3F06C1B2E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6E63BC1A52EB13A080B8FEC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A51A9EFAFB357798D853CA1 /* Assets.xcassets in Resources */,
+				72C311EBAB973FB7498C9F41 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD19BBFF09DEAD31BE708A09 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				624BFE7D5ABB7F4A17AAE710 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04C8C378FF4673207110D998 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A83FEB3E580DBF66DBC6299 /* APIClient.swift in Sources */,
+				0D61B68E58CE7828D77A5BA7 /* AppModel.swift in Sources */,
+				6B0ECCA4D89F55A00E660D64 /* AppSettings.swift in Sources */,
+				CA32863F8EB6C190B46FE688 /* ChatPanel.swift in Sources */,
+				C6D901E10F762626BD927809 /* CreateRoomView.swift in Sources */,
+				45A852F3F3EBA32201CFC5B0 /* CreateRoomViewModel.swift in Sources */,
+				60492B4B2908BA34CF36C757 /* DiagnosticsView.swift in Sources */,
+				F25065E8EA1C11DC57F4FC50 /* HomeView.swift in Sources */,
+				0E7CF342E5D8CAE52AFF6ECC /* IdentityService.swift in Sources */,
+				69DC82A4D55B93DAEF7B9BBD /* InviteSheet.swift in Sources */,
+				5DE867013B599F024121334B /* JoinRoomView.swift in Sources */,
+				1E3B0926A5DF94C54CB2F01F /* JoinRoomViewModel.swift in Sources */,
+				ACB6FF1753A5E3D1F0E7A58A /* KeychainStore.swift in Sources */,
+				28EE1598EA4176C7FDFBE369 /* MacRoomView.swift in Sources */,
+				55D661962FFE88318A519E6E /* MacScreenCaptureController.swift in Sources */,
+				5CE2491E1DED21A9243BE48D /* MacSourcePickerView.swift in Sources */,
+				9CA83A1E2C296E81CA8CC919 /* ParticipantsSheet.swift in Sources */,
+				18C738339456D033F9F2B5E0 /* PermissionService.swift in Sources */,
+				7F63F71A2F52A006CC652C1C /* RoomAPIService.swift in Sources */,
+				3AB289A3B53FA2B548F7CCA0 /* RoomDelegateProxy.swift in Sources */,
+				45F0DB583F7FBB769EBFD835 /* RoomDiagnosticsSheet.swift in Sources */,
+				5385A68C4060C1BF225C7849 /* RoomViewModel.swift in Sources */,
+				26956DD8E5316F7ED281CDBC /* RootView.swift in Sources */,
+				41EB0AA67A1DD6725645C35A /* SettingsView.swift in Sources */,
+				17E49C5ACA5F15C7D531CC74 /* TandemApp.swift in Sources */,
+				0DD1C486A98C3795449ADBCC /* TandemComponents.swift in Sources */,
+				50646415FF983A61B472598F /* TandemModels.swift in Sources */,
+				F6D11C477FD0418861B40411 /* TandemTheme.swift in Sources */,
+				308E05C6F1C2DEE503804300 /* VideoStageView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1C6404EF4251B62437A7EA49 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				52E8C5A26EFDDD6DE4CF485A /* APIClient.swift in Sources */,
+				33472D0A1BC5C7FB82B4F01F /* CreateRoomViewModel.swift in Sources */,
+				0BAA7ABDEE87654394A88126 /* JoinRoomViewModel.swift in Sources */,
+				751172616282D86ACA0A6389 /* RoomAPIService.swift in Sources */,
+				E5AE59674554B35E59ABE540 /* TandemLogicTests.swift in Sources */,
+				20DDD402CDE80FA14673CA13 /* TandemModels.swift in Sources */,
+				EE3CACEC2FA9CDF83DB44AE6 /* TandemTheme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3201FC8BBE0D20F2380C3ED5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BBB58426C344CE25235B7F3 /* SampleHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA4EF9B035800BE25198FD7D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14342C0FD17CAFC74D4893DC /* APIClient.swift in Sources */,
+				AC45BF5910D59B736A5BB658 /* AppModel.swift in Sources */,
+				A664D0BF68C1A21721B044BA /* AppSettings.swift in Sources */,
+				AD382AEFA51728273054B38C /* ChatPanel.swift in Sources */,
+				A354BD765F56CB539358A480 /* CreateRoomView.swift in Sources */,
+				4508A1A1DA684B0A7BC53180 /* CreateRoomViewModel.swift in Sources */,
+				CEC886C82503AE0B2D4A368F /* DiagnosticsView.swift in Sources */,
+				F2A5186C17099D38F4D1F98F /* HomeView.swift in Sources */,
+				89623C51794EA3805C32D076 /* IOSFullscreenPlayerView.swift in Sources */,
+				EB0A5637EA7A0DF7077E04D4 /* IOSRoomView.swift in Sources */,
+				68B432A4BDDADCAE7E8C7CDC /* IOSScreenCaptureController.swift in Sources */,
+				F6088E7D72A1FFA41C5F28E6 /* IOSShareIntroView.swift in Sources */,
+				E46F24B3BCB18FB1DE29DE58 /* IdentityService.swift in Sources */,
+				B0038A50011549E269CDF9D6 /* InviteSheet.swift in Sources */,
+				CA9C2F86E3B388136B10C547 /* JoinRoomView.swift in Sources */,
+				8DAE98F3EB37825715EA9BB6 /* JoinRoomViewModel.swift in Sources */,
+				AD48FB957028BFB406759C22 /* KeychainStore.swift in Sources */,
+				230834D4A0499C945C933331 /* ParticipantsSheet.swift in Sources */,
+				DDCA09B2D7E9A2F76A809FAB /* PermissionService.swift in Sources */,
+				7AAB26F1B0296B14F2AE176D /* RoomAPIService.swift in Sources */,
+				D67D3ACD7AD9B5068D91027E /* RoomDelegateProxy.swift in Sources */,
+				9AFEC4CD7A5BC36EF9863F7B /* RoomDiagnosticsSheet.swift in Sources */,
+				46BE4043028DAEFFB8AFD21A /* RoomViewModel.swift in Sources */,
+				41319BC7759C3B4495D61E7C /* RootView.swift in Sources */,
+				80FE058F455DC2E888045835 /* SettingsView.swift in Sources */,
+				5BD82283CA235D29F4272E6F /* TandemApp.swift in Sources */,
+				BD2F86A0AC2F94F34A75CE0E /* TandemComponents.swift in Sources */,
+				C142983F9CF2DBA5323E4C31 /* TandemModels.swift in Sources */,
+				C7EA496765731D230B6D70DE /* TandemTheme.swift in Sources */,
+				D5B6514E3048256569327FE1 /* VideoStageView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AEC46F724D9578F60EA2565E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 372217D2518076453ED4DB12 /* TandemBroadcast */;
+			targetProxy = D70162EB4878102E503CFF0A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0CF2B687895DB98B0E229CD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = SQ6Q7KU8F5;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		2509CDBC47650979B53CD8C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iOS/TandemiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "iOS/Info-Debug.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calebbrown.tandem;
+				PRODUCT_NAME = Tandem;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2C3D55C22239E535255FB897 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = SQ6Q7KU8F5;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		57425463A74EC5BBCDD412BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = iOS/BroadcastExtension/BroadcastExtension.entitlements;
+				INFOPLIST_FILE = iOS/BroadcastExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calebbrown.tandem.broadcast;
+				PRODUCT_NAME = TandemBroadcast;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		63AEFF5DC801B03AD03ADF79 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = macOS/TandemMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tandem.mac;
+				PRODUCT_NAME = Tandem;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B21E0363759B55CCD719CA5A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tandem.mac.tests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		BAB2FEE481B6B08BEEBBAEB0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tandem.mac.tests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		CDEB90B3F038DE23F83A04DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = macOS/TandemMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "macOS/Info-Debug.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tandem.mac;
+				PRODUCT_NAME = Tandem;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		EFE4CF3A7AC8763A2DDF64D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = iOS/BroadcastExtension/BroadcastExtension.entitlements;
+				INFOPLIST_FILE = "iOS/BroadcastExtension/Info-Debug.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calebbrown.tandem.broadcast;
+				PRODUCT_NAME = TandemBroadcast;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F56D23A412D5A94C8068C14B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iOS/TandemiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calebbrown.tandem;
+				PRODUCT_NAME = Tandem;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2E0603E49717BF1249BE6C56 /* Build configuration list for PBXNativeTarget "TandemiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2509CDBC47650979B53CD8C4 /* Debug */,
+				F56D23A412D5A94C8068C14B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		36A806BF78773E6B586E445C /* Build configuration list for PBXNativeTarget "TandemMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CDEB90B3F038DE23F83A04DF /* Debug */,
+				63AEFF5DC801B03AD03ADF79 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A6FB00CB2EA446E0E8A81A7 /* Build configuration list for PBXNativeTarget "TandemBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFE4CF3A7AC8763A2DDF64D1 /* Debug */,
+				57425463A74EC5BBCDD412BF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A768536B4BC3573356B3E1E5 /* Build configuration list for PBXProject "Tandem" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C3D55C22239E535255FB897 /* Debug */,
+				0CF2B687895DB98B0E229CD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE143790CFAB0C07E50FB15E /* Build configuration list for PBXNativeTarget "TandemTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B21E0363759B55CCD719CA5A /* Debug */,
+				BAB2FEE481B6B08BEEBBAEB0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7B90E7A201E78A62FB8537F2 /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/client-sdk-swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.19.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		32092C83C9B6A59C2EFD2A8B /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7B90E7A201E78A62FB8537F2 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+		3D0F4219FE8FA08730A51597 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7B90E7A201E78A62FB8537F2 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+		E98476AEC0823DFAEAC091A6 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7B90E7A201E78A62FB8537F2 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 65C5B6802EBC009E346053A9 /* Project object */;
+}

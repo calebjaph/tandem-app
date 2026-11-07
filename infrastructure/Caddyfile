@@ -1,0 +1,14 @@
+# Optional HTTPS reverse proxy for the API and LiveKit signalling.
+# WebRTC media still uses the direct UDP/TCP ports published by the livekit
+# service. A normal HTTP reverse proxy does not transport WebRTC media.
+# Set TANDEM_API_DOMAIN and LIVEKIT_DOMAIN in .env before enabling the
+# "proxy" compose profile.
+
+{$TANDEM_API_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy api:8080
+}
+
+{$LIVEKIT_DOMAIN} {
+	reverse_proxy livekit:7880
+}
