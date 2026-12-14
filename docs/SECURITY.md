@@ -3,6 +3,7 @@
 ## Trust boundaries
 
 - **Apple clients** are untrusted from the server's perspective. Roles, room membership, and token grants are enforced by the API/LiveKit, not by hidden UI.
+- **Web client** is likewise untrusted. It uses the same API and LiveKit grants, keeps its active session token in `sessionStorage` (not persistent storage), and inserts participant/chat data with `textContent`. Serve it over HTTPS in production.
 - **API** is the control plane. It owns LiveKit API credentials, creates rooms, issues short-lived participant JWTs, stores temporary room records, and revokes sessions.
 - **Redis** holds ephemeral room/session state and is only reachable on the internal Docker network.
 - **LiveKit SFU** relays media. It is trusted infrastructure operated by the deployer. Tandem does not add an E2EE layer, so the SFU can process media in memory for forwarding.
@@ -12,7 +13,7 @@
 
 ### Authentication and authorization
 
-- No user accounts. A random anonymous installation ID is stored locally in UserDefaults; it is not a credential. Display names are user-chosen. Active session tokens are stored in the Keychain off the main actor.
+- No user accounts. A random anonymous installation ID is stored locally in UserDefaults; it is not a credential. Display names are user-chosen. Active session tokens are stored in the Keychain off the main actor. The web client stores its active room session in `sessionStorage` only for the tab's lifetime and clears it on leave/end/kick.
 - Host/viewer roles are assigned at room creation/join and stored server-side.
 - Room mutation endpoints require a bearer session token. The API stores only SHA-256 hashes and compares them in constant time.
 - Host actions (`end`, `kick`) check the stored host role; viewer requests get 403.
@@ -35,6 +36,7 @@
 
 - Production requires HTTPS for the API and `wss://`/`https://` for LiveKit public URLs.
 - Release Apple builds use ATS restrictions; Debug builds permit local HTTP for development only.
+- Web deployments should use HTTPS. Cross-origin deployments must list the exact web origin in `CORS_ORIGINS`; never use `*` in production. The supplied web container sets a restrictive Content-Security-Policy; other static hosts should add equivalent headers.
 - LiveKit API key/secret and Redis password stay in `infrastructure/.env` (git-ignored) and the generated LiveKit config (git-ignored). They are never embedded in the app.
 - The API redacts authorization/cookie headers from logs and does not log request bodies.
 - Redis is password-protected and not published by the supplied Compose file.
@@ -59,6 +61,7 @@
 ## Residual risks and explicit non-guarantees
 
 - Anyone with a valid invite code can join while a slot is free; share codes only with intended participants.
+- Browser clients add the usual browser risks: extensions or injected scripts in the user's browser can read what the page can read. Tandem ships no third-party scripts, but use a clean browser profile for sensitive sessions and serve the app over HTTPS.
 - A viewer can always record/screenshot what is displayed on their own device. Tandem cannot prevent local capture by a recipient.
 - Voice participants can be recorded by the other side; Tandem does not store audio. Use headphones to reduce echo/feedback.
 - Server operators and anyone with access to the VPS/Redis/LiveKit secrets can access room metadata and media metadata. Protect the host.

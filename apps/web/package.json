@@ -1,0 +1,23 @@
+{
+  "name": "@tandem/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tandem web viewer and browser host",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "livekit-client": "^2.26.3"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  }
+}

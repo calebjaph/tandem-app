@@ -1,0 +1,9 @@
+{
+  "id" : "2f780e11-afbd-4346-b621-7c5a5312f1b6",
+  "targets" : [
+    {
+      "id" : "75363eba-cfc2-4e48-8fa2-caad89f20480",
+      "name" : "TandemiOS"
+    }
+  ]
+}

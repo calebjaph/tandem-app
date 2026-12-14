@@ -8,6 +8,8 @@ Status values: **PASS (automated)**, **PASS (local build/smoke)**, **NOT RUN (ph
 | --- | --- | --- |
 | Server typecheck | `cd server && npm run typecheck` | PASS (automated) |
 | Server unit/integration tests (18 tests) | `cd server && npm test` | PASS (automated) |
+| Web typecheck and production build | `cd apps/web && npm run typecheck && npm run build` | PASS (automated) |
+| Web end-to-end smoke: create/join, screen share, chat both ways, kick, end | Vite dev server + Fastify memory API + LiveKit v1.13.11 + headless Chrome 158 | PASS (local smoke) |
 | Swift logic tests (4 tests) | `cd apps/apple && xcodebuild -project Tandem.xcodeproj -scheme TandemTests -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test` | PASS (automated) |
 | iOS Debug simulator build | `xcodebuild -project Tandem.xcodeproj -scheme TandemiOS -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' CODE_SIGNING_ALLOWED=NO build` | PASS (local build/smoke) |
 | iOS Release device build | same, `-configuration Release -destination 'generic/platform=iOS'` | PASS (local build/smoke) |
@@ -20,6 +22,7 @@ Status values: **PASS (automated)**, **PASS (local build/smoke)**, **NOT RUN (ph
 | iOS simulator UI: Home, create/join, room viewer state, share introduction | simulator screenshots | PASS (visual smoke) |
 | MockUI: host room creation and source-permission gate | macOS app + server logs | PASS (visual smoke) |
 | Actual screen capture, system audio, two-way voice, ReplayKit broadcast, TestFlight install | physical devices required | NOT RUN (physical) |
+| Web on physical Safari/Firefox and Windows system audio | manual cross-browser test required | NOT RUN (physical) |
 | TestFlight upload/review | App Store Connect app record + authenticated upload required | NOT RUN (blocked) |
 
 Physical tests below must be executed with real devices before claiming MVP acceptance. Do not mark them passed from a simulator.
@@ -83,14 +86,30 @@ Expected: same behavior as Mac viewer; no stale sessions; proper room full/ended
 | DRM content | Black frame or no audio; no bypass | NOT RUN (physical) |
 | No microphone permission with system audio on | Video continues; explicit audio limitation notice | NOT RUN (physical) |
 
+## Test 5 — Browser viewer and browser host
+
+Preconditions: backend from `docs/SETUP.md` running; `apps/web` dev server; Chrome or Edge.
+
+Steps:
+1. Open `http://127.0.0.1:5173`, create a room, allow microphone, and start **Compartir pantalla**.
+2. Join from a second browser tab using the generated `?code=` link; verify live video, roster, and both chat directions.
+3. Test volume/mute, stop sharing, restart sharing, and joining from a native app.
+4. Test host **Expulsar** on the browser viewer and **Finalizar sala**.
+5. Refresh the browser tab while in a room; verify the session resumes (until the token/room expires).
+6. Repeat on Windows Chrome/Edge and check whether system audio is captured for a shared screen/window (browser-dependent).
+
+Expected: video/audio/chat work across web and Apple clients; roles are enforced; ended/kicked states show an overlay; no background capture after leaving. Status: **PASS (local smoke)** for steps 1–5 in headless Chrome; **NOT RUN (physical)** for cross-browser/system-audio checks.
+
 ## Release readiness checklist
 
 - [x] Server tests, typecheck, Docker health.
+- [x] Web typecheck/build and local browser E2E smoke.
 - [x] Swift logic tests.
 - [x] macOS/iOS Debug and Release builds.
 - [x] UI smoke on iOS simulator and macOS app.
 - [ ] Physical Mac → iPhone capture/audio.
 - [ ] Physical iPhone → Mac/iPhone capture/audio.
+- [ ] Browser host/viewer on physical Windows/macOS in Chrome, Edge, Safari, and Firefox; verify browser-dependent system audio.
 - [ ] Two-way microphone voice between Mac and iPhone, including echo/headphone behavior.
 - [ ] ReplayKit broadcast extension on a physical pre-iOS 27 device.
 - [ ] TestFlight iOS/macOS upload and installation.

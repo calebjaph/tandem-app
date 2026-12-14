@@ -15,7 +15,7 @@ WebRTC media is **not** proxied by Caddy. Open/direct the LiveKit ports:
 | 7880 | TCP | LiveKit signalling (direct or via Caddy) |
 | 7881 | TCP | LiveKit ICE/TCP fallback |
 | 50000–50100 | UDP | LiveKit RTC |
-| 3478 | UDP | Embedded TURN/UDP |
+| 3478 | UDP | Embedded TURN/UDP (`TURN_UDP_PORT`) |
 | 50101–50200 | UDP | Embedded TURN relay range |
 
 ## Deploy
@@ -56,7 +56,7 @@ LIVEKIT_SIGNAL_BIND=127.0.0.1
 TRUST_PROXY=true
 ```
 
-Apache examples are in `infrastructure/apache/`. The API is proxied at
+For a Cloudflare Tunnel with TLS terminated at the edge, use `apache/tandem-tunnel.conf` (HTTP origin on port 80, no origin certificate). For direct Apache TLS use `apache/tandem-api.conf`. The API is proxied at
 `https://tandem.browncorps.com/api/`; LiveKit signalling is proxied under the
 same hostname at `wss://tandem.browncorps.com/livekit` (Apache strips the
 `/livekit` prefix). No second subdomain is needed. WebRTC media is never proxied

@@ -89,6 +89,7 @@ targets:
           INFOPLIST_FILE: iOS/Info-Debug.plist
         Release:
           INFOPLIST_FILE: iOS/Info.plist
+          CODE_SIGN_IDENTITY: Apple Development
 
   TandemTests:
     type: bundle.unit-test
@@ -137,6 +138,7 @@ targets:
           INFOPLIST_FILE: iOS/BroadcastExtension/Info-Debug.plist
         Release:
           INFOPLIST_FILE: iOS/BroadcastExtension/Info.plist
+          CODE_SIGN_IDENTITY: Apple Development
 
 schemes:
   TandemMac:

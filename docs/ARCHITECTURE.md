@@ -22,7 +22,14 @@
 │  ScreenCaptureKit│
 │  or ReplayKit    │
 └──────────────────┘
+
+┌──────────────────┐
+│  Tandem Web      │  Vite + TypeScript, livekit-client
+│  getDisplayMedia │  macOS / Windows / Linux browser
+└──────────────────┘
 ```
+
+The web client uses the same API and LiveKit tokens as the Apple clients. A browser participant can join a native-hosted room as a viewer, and a browser host can be watched from macOS/iOS.
 
 The API is a control plane only. It never receives video, audio, chat content, or screen frames. Redis stores temporary room/session state. LiveKit relays media between the two participants.
 
@@ -43,6 +50,17 @@ Layers:
 - **Views**: shared Home/Create/Join/Settings/Diagnostics; platform room layouts.
 
 `RoomViewModel` owns the LiveKit `Room`, screen-share publication, chat, roster, connection state, volume, diagnostics, and cleanup. It is the single source of truth for the room UI.
+
+### Web client (`apps/web`)
+
+- Vite 8 + TypeScript 6 single-page app, no UI framework; `livekit-client` 2.26.
+- `APIClient` mirrors the native networking layer: create/join/read/leave/end/kick with `Authorization: Bearer <sessionToken>`. The server URL defaults to the same origin in production and to the Vite `/api` proxy in development; it can be overridden in Settings or at build time with `VITE_DEFAULT_SERVER_URL`.
+- Settings (display name, server URL) live in `localStorage`. The active room session, including the short-lived session token, lives in `sessionStorage` so a page refresh can resume the room; it is cleared on leave, kick, or room end. This is a different tradeoff from the Apple clients' Keychain storage and is documented in `docs/SECURITY.md`.
+- Deep links use `?code=ABCD-2345` instead of the `tandem://` scheme. The join dialog prefills the code; the host's invite dialog builds a web URL for the current deployment.
+- `RoomController` shares the same LiveKit grants as the native clients. It publishes a microphone track (`setMicrophoneEnabled`), renders remote screen-share video, attaches remote audio tracks to hidden media elements, and applies the local volume slider to those elements.
+- Chat is interoperable with the Swift clients: reliable LiveKit data packets on topic `tandem.chat` carrying `{ id, senderName, text, sentAt }` with an ISO-8601 timestamp and a 500-character limit.
+- Host roles come from the signed LiveKit token metadata (`{"role":"host"|"viewer"}`). The web host can end the room and kick viewers through the API; all participants poll `GET /api/rooms/:id` every 12 seconds to detect ended/revoked sessions in addition to LiveKit's disconnect events.
+- No React or component library is used; the UI is rendered with small DOM helpers, and user-provided text is inserted with `textContent`.
 
 ### Session state
 
@@ -121,6 +139,13 @@ The LiveKit macOS capturer consumes enumerated `MacOSDisplay`/`MacOSWindow` sour
 - `LiveKit` automatically publishes the broadcast track when the extension starts.
 - The extension target is embedded in the iOS app and configured via `RTCAppGroupIdentifier` / `RTCScreenSharingExtension`.
 
+### Web (browser host and viewer)
+
+- Screen capture uses `navigator.mediaDevices.getDisplayMedia` through LiveKit's `setScreenShareEnabled(true, { audio: true })`. The browser's own picker chooses a tab, window, or screen; Tandem cannot enumerate sources or preselect a window like ScreenCaptureKit.
+- If audio capture is rejected or unsupported, the client retries video-only and tells the user that system audio is unavailable. Audio availability depends on browser/OS: Chrome/Edge on Windows can include full-screen audio, Chrome on macOS usually offers tab audio only, and Safari is limited.
+- Capture stops when sharing is stopped, the tab is closed, or the browser revokes it. The page must stay open; browsers do not continue screen capture in the background.
+- WebRTC needs the LiveKit URL returned by the API (`ws://` or `wss://`) to be reachable from the browser, including UDP/TURN per the server configuration. A normal HTTP reverse proxy in front of the web app does not proxy media.
+
 ### Audio and voice path (important)
 
 The LiveKit Swift SDK's system/app-audio path mixes captured app audio into the local participant's microphone track. Tandem manages this carefully:
@@ -158,6 +183,8 @@ Token expiry is intentionally short. A session connected for longer than the tok
 - iOS system-wide background capture depends on iOS background policy; Tandem declares the `audio` background mode and the SDK may stop a stream when background capture is not permitted.
 - No camera. Optional voice microphones are implemented; host voice and system audio share one microphone track due to the current SDK mixing path.
 - Echo behavior depends on device audio routing; headphones are recommended for two-way voice while system audio plays.
+- Browser capture is limited to `getDisplayMedia`: the user must pick a source each time, system audio is browser/OS-dependent, and protected content may be black or silent. The web client also keeps the session token in `sessionStorage` rather than the Keychain.
+- The web client has no diagnostics panel or camera preview; its UI is optimized for a two-participant room, matching the MVP cap.
 
 ## 7. Verified versions
 
@@ -166,6 +193,8 @@ Token expiry is intentionally short. A session connected for longer than the tok
 | Xcode / SDKs | 27.2 (Swift 6.4.2) |
 | Deployment targets | macOS 15.0, iOS 17.0 |
 | LiveKit Swift SDK | 2.19.0 |
+| LiveKit JS SDK | 2.26.x |
+| Vite | 8.4.x |
 | LiveKit server | 1.13.11 |
 | Node.js | 24 (LTS) |
 | Fastify | 5.12.x |

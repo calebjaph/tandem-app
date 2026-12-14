@@ -35,6 +35,7 @@ def parse_env_file(path: Path) -> dict[str, str]:
 def main() -> int:
     values = parse_env_file(ENV_FILE)
     values.update({key: value for key, value in os.environ.items() if key in values or key.startswith("LIVEKIT_")})
+    values.setdefault("TURN_UDP_PORT", "3478")
 
     required = ["LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "REDIS_PASSWORD"]
     missing = [key for key in required if not values.get(key)]

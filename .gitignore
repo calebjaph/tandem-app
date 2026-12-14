@@ -22,6 +22,8 @@ apps/apple/*.xcodeproj/project.xcworkspace/xcuserdata/
 server/node_modules/
 server/dist/
 server/coverage/
+apps/web/node_modules/
+apps/web/dist/
 npm-debug.log*
 
 # macOS

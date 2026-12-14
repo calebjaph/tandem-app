@@ -133,6 +133,73 @@ Tandem keeps the microphone mix muted for system-audio-only sharing and does not
 
 iOS may stop a ScreenCaptureKit stream when Tandem is backgrounded without an appropriate background mode. Tandem declares the `audio` background mode and publishes the auxiliary audio track while sharing, but actual system-wide background capture is governed by iOS and the SDK. If the stream stops when switching apps, capture must be restarted (or use the ReplayKit fallback on pre-iOS 27 devices). Do not claim background continuity until it has been physically verified on the target iOS version.
 
+## Deployment: `failed to bind host port 0.0.0.0:3478/udp`
+
+Another service (often coturn) already owns the embedded TURN/UDP port. Check it:
+
+```bash
+sudo ss -lunp | grep ':3478'
+sudo docker ps --format '{{.Names}} {{.Ports}}' | grep 3478
+```
+
+Choose one:
+
+1. **Keep the existing service** and move LiveKit's embedded TURN to a free UDP port:
+   ```bash
+   cd infrastructure
+   # in .env:
+   TURN_UDP_PORT=3479
+   ./render-config.sh
+   docker compose up -d
+   sudo ufw allow 3479/udp
+   ```
+   Update your cloud/provider firewall too. The TURN URI is advertised by LiveKit to clients, so no app rebuild is needed.
+2. **Remove/stop the conflicting service** if it is an unused coturn instance:
+   ```bash
+   sudo systemctl stop coturn
+   sudo systemctl disable coturn
+   ```
+   Then start Compose again. Do not stop a TURN service that other applications depend on.
+3. Configure LiveKit to use the existing external TURN server (`rtc.turn_servers` with its shared secret) instead of the embedded TURN. This is more work and should only be done if that coturn instance is intentionally maintained.
+
+After either change:
+
+```bash
+docker compose ps
+curl http://127.0.0.1:4125/api/health
+```
+
+If the API does not start, check `docker compose logs api`; if LiveKit starts but media fails, verify the direct media ports `7881/tcp`, `50000-50100/udp`, `3478/udp` (or the chosen TURN port), and `50101-50200/udp`.
+
+## LiveKit crash-loop: `could not resolve external IP` / `lookup stun1.l.google.com on 127.0.0.53:53`
+
+The container cannot reach a DNS resolver for STUN external-IP discovery. This commonly happens when Docker copies a host `systemd-resolved` stub (`127.0.0.53`) into the container. Choose one:
+
+1. **Use an explicit node IP (recommended when the host has a known public IP):**
+   ```dotenv
+   LIVEKIT_USE_EXTERNAL_IP=false
+   LIVEKIT_NODE_IP=<PUBLIC_IP>
+   ```
+   Run `./render-config.sh` and `docker compose up -d`. The public IP must be assigned to the host or forwarded to it, and the media ports must be open.
+2. **Give the LiveKit container working DNS:** add this to the `livekit` service in `compose.yaml`:
+   ```yaml
+   dns:
+     - 1.1.1.1
+     - 8.8.8.8
+   ```
+   Then `docker compose up -d`. Keep `LIVEKIT_USE_EXTERNAL_IP=true` only if the host has a public IP/port mapping; STUN discovery alone does not make a NATed host reachable.
+
+Verify the generated config and restart:
+
+```bash
+grep -A4 '^turn:' livekit.generated.yaml
+docker compose config | grep -E '3478|3479|7880|7881|50000|50100|50101|50200'
+docker compose up -d
+docker compose logs --tail=80 livekit
+```
+
+If `docker compose config` still shows `3478:3478/udp` after setting `TURN_UDP_PORT=3479`, the server has an old `compose.yaml`; update it so the published UDP port uses the same value as the generated LiveKit config. If the host has only a Tailscale/private IP and no public IP or port forwarding, WebRTC media cannot work through the internet; use a public VPS or a public TURN/SFU.
+
 ## Rooms and lifecycle
 
 ### Host crash leaves a room “full”
@@ -156,11 +223,38 @@ The host ended/left, or the LiveKit room was deleted. Return to Home and join a 
 
 ### Session token/Keychain
 
-Active session tokens are stored in the Keychain and removed on explicit leave/end. If a test is stuck after a crash, relaunching the app returns Home; the room expires server-side. There is no in-app “resume last room” feature yet.
+Active session tokens are stored in the Keychain and removed on explicit leave/end. The web client keeps its active session in `sessionStorage` for the tab's lifetime. If a test is stuck after a crash, relaunching returns Home; the room expires server-side. There is no in-app “resume last room” feature in the Apple clients yet; the web client resumes only across a refresh.
 
 ### Token expiry after very long sessions
 
 LiveKit tokens default to 2 hours. An established connection can continue past expiry, but a forced full reconnect after expiry fails. Re-create/join a room. Do not increase token TTLs without reviewing security.
+
+## Web client
+
+### “Servicio sin conexión” in the browser
+
+- Open **Ajustes** and confirm the server address. In development the default uses Vite's `/api` proxy, so the API must be on `127.0.0.1:8080`; for another host use `http://<LAN_IP>:8080` or the public HTTPS URL.
+- If the web app and API are on different origins, add the exact web origin to `CORS_ORIGINS` and restart the API. Check the browser console for CORS errors.
+- An HTTPS page cannot call an `http://` API (mixed content). Use HTTPS for both in production.
+- The browser must also be able to reach the `LIVEKIT_PUBLIC_URL` returned by the API (`ws://` locally, `wss://` in production).
+
+### Screen share fails or has no audio
+
+- Use the browser picker to choose a screen/window/tab and accept the capture prompt. Cancelling shows a non-fatal notice.
+- On macOS, the browser itself needs Screen Recording permission (System Settings → Privacy & Security → Screen Recording).
+- System audio support is browser/OS-dependent: Chrome/Edge on Windows can capture a full screen's audio; Chrome on macOS usually offers tab audio only; Safari/Firefox may capture no audio. Tandem retries video-only and shows a notice when audio is unavailable.
+- Some protected/DRM content is black or silent by design; Tandem does not bypass it.
+- A page must stay open and visible to keep capturing.
+
+### No sound from the room
+
+- Browsers may block autoplay. Click the **Activar audio** banner, or interact with the page once.
+- Check the volume slider and the page/tab mute state in the OS mixer.
+
+### Invite link does not open the right room
+
+- Web invites use `?code=XXXXXXXX` on the web origin. If links point at `tandem://join`, update `PUBLIC_APP_URL` to the web URL and restart the API. Web hosts generate their own browser links regardless.
+- Expired, ended, or full rooms show a clear error at join time.
 
 ## Privacy/security reminders
 
@@ -173,6 +267,7 @@ LiveKit tokens default to 2 hours. An established connection can continue past e
 ## Known limitations (explicit)
 
 - Physical capture/audio/TestFlight tests were not run in this workspace; see `docs/TEST_MATRIX.md`.
+- The web client was verified in headless Chrome; cross-browser styling, Safari/Firefox capture, and Windows system audio still need physical checks.
 - macOS source selection is Tandem's native ScreenCaptureKit-backed list, not Apple's system content-sharing picker.
 - System audio depends on the SDK's app-audio/microphone mixing path; a separate system-audio track is future work.
 - No host-session resume after a crash; room records expire by TTL.

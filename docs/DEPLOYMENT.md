@@ -14,7 +14,7 @@ This document describes a single-node Ubuntu deployment with Docker Compose, Liv
   - `80/tcp`, `443/tcp` (Apache/Caddy + TLS)
   - `7881/tcp` (LiveKit ICE/TCP fallback)
   - `50000–50100/udp` (LiveKit RTC)
-  - `3478/udp` (embedded TURN/UDP)
+  - `3478/udp` (embedded TURN/UDP; configurable with `TURN_UDP_PORT`)
   - `50101–50200/udp` (embedded TURN relay range)
 - Do **not** publish Redis. Do not rely on a normal HTTP reverse proxy or Cloudflare Tunnel to carry WebRTC UDP media; it only proxies signalling. Media must reach the LiveKit node directly.
 
@@ -47,7 +47,7 @@ LIVEKIT_PUBLIC_URL=wss://tandem.browncorps.com/livekit
 LIVEKIT_USE_EXTERNAL_IP=true
 LIVEKIT_NODE_IP=
 
-PUBLIC_APP_URL=tandem://join
+PUBLIC_APP_URL=https://tandem.browncorps.com
 CORS_ORIGINS=
 MAX_PARTICIPANTS=2
 ROOM_TTL_SECONDS=21600
@@ -63,7 +63,9 @@ Notes:
 - Set exactly one of `LIVEKIT_USE_EXTERNAL_IP=true` or `LIVEKIT_NODE_IP=<public/LAN IP>`. The render script rejects both. Use `use_external_ip` on a normal cloud VPS with a public IP; use `node_ip` when the public address is mapped ahead of the container.
 - `API_BIND_ADDRESS=127.0.0.1` prevents direct public access to the API when Apache/Caddy is in use. Apache reaches `127.0.0.1:4125` on the host; Caddy reaches `api:8080` over the Compose network.
 - `NODE_ENV=production` makes the API reject placeholder credentials and non-`wss://`/`https://` LiveKit public URLs.
-- Do not set `CORS_ORIGINS=*`. Native apps do not need CORS; add explicit origins only if a web client is added later.
+- `TURN_UDP_PORT` defaults to 3478. If another service already uses that UDP port (commonly coturn), set `TURN_UDP_PORT=3479` and open the matching firewall port; LiveKit advertises the configured port to clients.
+- Do not set `CORS_ORIGINS=*`. Native apps do not need CORS. If the web client is served from a different origin than the API, list that exact origin (for example `CORS_ORIGINS=https://watch.example.com`). Same-origin web deployments need no CORS entry.
+- `PUBLIC_APP_URL` is the base for invite links returned to native hosts. Point it at the web app (e.g. `https://tandem.browncorps.com`) if you want those invites to open in the browser; leave `tandem://join` for native deep links. Web hosts always generate their own browser invite links.
 
 Render the LiveKit config:
 
@@ -83,7 +85,7 @@ sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw allow 7881/tcp
 sudo ufw allow 50000:50100/udp
-sudo ufw allow 3478/udp
+sudo ufw allow 3478/udp        # or TURN_UDP_PORT if it is not 3478
 sudo ufw allow 50101:50200/udp
 sudo ufw enable
 ```
@@ -100,6 +102,8 @@ The current intended deployment is:
 - `wss://tandem.browncorps.com/livekit` → Apache → `http://127.0.0.1:7880` (LiveKit signalling).
 - WebRTC media goes directly to the host's public IP on `7881/tcp` and the UDP ranges; Apache does not proxy media. This avoids needing a second subdomain.
 
+If Cloudflare Tunnel terminates TLS and forwards to Apache over HTTP, use `infrastructure/apache/tandem-tunnel.conf` instead of the SSL vhost. Set the tunnel public hostname to `http://localhost:80`; do not configure an origin certificate for that vhost and do not add an origin HTTPS redirect. If cloudflared is configured to `https://localhost:443`, change it to the HTTP origin or configure a matching origin certificate.
+
 Copy `infrastructure/.env.production.example` to `infrastructure/.env` (or use it as the template), fill the generated secrets, render LiveKit, then start:
 
 ```bash
@@ -110,8 +114,11 @@ docker compose up -d --build
 The API is now published only on loopback port `4125`; LiveKit signalling is published only on loopback port `7880`. Copy/edit the Apache examples:
 
 ```bash
-sudo cp infrastructure/apache/tandem-api.conf /etc/apache2/sites-available/
-sudo cp infrastructure/apache/livekit.conf /etc/apache2/sites-available/
+# Cloudflare Tunnel (HTTP origin, TLS at the edge):
+sudo cp infrastructure/apache/tandem-tunnel.conf /etc/apache2/sites-available/tandem-browncorps.conf
+
+# OR direct TLS termination on Apache:
+# sudo cp infrastructure/apache/tandem-api.conf /etc/apache2/sites-available/tandem-browncorps.conf
 sudo a2enmod proxy proxy_http proxy_wstunnel ssl rewrite headers remoteip
 sudo a2ensite tandem-api livekit
 # Edit certificate paths and Cloudflare remote-IP settings first.
@@ -150,17 +157,44 @@ docker compose --profile proxy up -d --build
 
 Do not run Caddy and Apache on the same host ports. Caddy also only proxies signalling; WebRTC media still needs direct ports.
 
-## 5. Verify from outside the network
+## 5. Web client hosting (optional)
+
+The browser client is a static Vite build in `apps/web`. Serve it from the same origin as the API when possible; that avoids CORS entirely.
+
+```bash
+cd apps/web
+npm ci
+npm run build
+# Copy dist/ to the web root of your HTTPS host.
+```
+
+Build-time settings:
+
+- Same origin as the API: leave `VITE_DEFAULT_SERVER_URL` empty. The client defaults to its own origin and calls `/api/...`.
+- Separate origin: build with `VITE_DEFAULT_SERVER_URL=https://api.example.com`, serve `apps/web/dist` from the web host, and set the matching `CORS_ORIGINS=https://watch.example.com` in `infrastructure/.env`. Restart the API after changing CORS.
+- Set `PUBLIC_APP_URL` to the web origin if native-host invites should open in the browser.
+
+Docker option:
+
+```bash
+cd apps/web
+docker build --build-arg VITE_DEFAULT_SERVER_URL=https://api.example.com -t tandem-web .
+docker run -d --name tandem-web -p 8090:80 tandem-web
+```
+
+Terminate TLS in Apache/Caddy in front of the container. The web app is only the control/media client: it still needs a reachable LiveKit `wss://` endpoint and the UDP/TURN media ports described above. It stores its active session in `sessionStorage` and clears it on leave/end/kick.
+
+## 6. Verify from outside the network
 
 1. From a phone on cellular data, open the app and configure `https://api.example.com`.
 2. Confirm the Home status reads “Servicio disponible”.
-3. Create a room and join from another network.
+3. Create a room and join from another network. Repeat with the web client: `https://<web-origin>/?code=<invite-code>`.
 4. Watch the host's share. If signalling works but media never connects, inspect UDP/TURN reachability and LiveKit logs.
 5. Test stopping and ending the room; then confirm the Redis key/room is gone or expires.
 
 LiveKit logs should show participant sessions and ICE connectivity. If candidates only contain container IPs, fix `LIVEKIT_USE_EXTERNAL_IP`/`LIVEKIT_NODE_IP` and restart LiveKit.
 
-## 6. TURN and restrictive networks
+## 7. TURN and restrictive networks
 
 The stack enables LiveKit's embedded TURN/UDP on `3478` with a relay range (`50101–50200/udp`). This covers networks that block direct UDP without requiring a separate coturn deployment.
 
@@ -177,7 +211,7 @@ turn:
 
 Then mount the certificate files into the LiveKit container and open the corresponding port. Do not expose Redis while changing networking.
 
-## 7. Operations
+## 8. Operations
 
 Useful commands:
 
@@ -196,7 +230,7 @@ docker compose exec redis redis-cli -a "$REDIS_PASSWORD" PING
 - Set the host firewall and provider firewall; do not expose the API or Redis unnecessarily.
 - The API logs do not include request bodies or session tokens; do not add them.
 
-## 8. Known deployment limits
+## 9. Known deployment limits
 
 - Single LiveKit node; no multi-region or load-balanced SFU.
 - No LiveKit webhook reconciliation: if a host app crashes without leaving, the room record remains until TTL (6 h) even though LiveKit's empty-room timeout may close the media room. This is a known MVP limitation.

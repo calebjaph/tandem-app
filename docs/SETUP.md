@@ -91,22 +91,50 @@ On launch, open the gear icon → Settings → **Servidor**:
 - iOS Simulator: `http://127.0.0.1:8080`
 - Mac and physical devices on the same LAN: `http://<MAC_LAN_IP>:8080`
 - Production/TestFlight: `https://tandem.browncorps.com` with `LIVEKIT_PUBLIC_URL=wss://tandem.browncorps.com/livekit`
+- Web client: set the same address under **Ajustes → Dirección del servidor** if it does not use the Vite proxy. Leave it empty for a same-origin deployment.
 
 Use the **Probar conexión** button. The Home status dot must read “Servicio disponible”.
 
-## 5. First two-device test
+## 5. Web client (viewer or browser host)
+
+The browser client lives in `apps/web` and uses the same API and LiveKit deployment. In development, Vite proxies `/api` to `http://127.0.0.1:8080`, so no CORS configuration is needed:
+
+```bash
+cd apps/web
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:5173` in Chrome or Edge.
+
+1. Create a room to host from the browser, or paste an invite code (also accepted directly as `?code=...`).
+2. To host, press **Compartir pantalla** and choose a screen, window, or tab in the browser picker. System audio depends on the browser/OS; if it is unavailable, sharing continues as video-only with a notice.
+3. The room is interoperable with the Apple clients: a web viewer can watch a Mac/iOS host, and a Mac/iOS viewer can watch a web host. Chat, voice, kick, and room ending work across clients.
+4. The active session is kept in `sessionStorage` so a refresh can resume the room; it is cleared on leave, end, or kick.
+
+For a production build:
+
+```bash
+cd apps/web
+VITE_DEFAULT_SERVER_URL=https://tandem.browncorps.com npm run build
+# Serve dist/ on the web origin.
+```
+
+Set `CORS_ORIGINS` only when the web origin differs from the API origin. See `docs/DEPLOYMENT.md`.
+
+## 6. First two-device test
 
 1. Start Tandem on the Mac. Press **Crear sala**.
 2. Choose **Transmitir**, create the room, and copy the invite code.
 3. The source picker opens. Grant macOS Screen Recording permission if needed, then choose a display or a Safari/Chrome window.
-4. On the iPhone, press **Unirse a sala**, enter the code and a name.
-5. The iPhone should display the shared screen. On the Mac, the live badge turns green and viewer count shows the iPhone.
+4. On the iPhone, press **Unirse a sala**, enter the code and a name. Alternatively, open the invite link in a browser on Windows/macOS to join from the web client.
+5. The iPhone or browser should display the shared screen. On the Mac, the live badge turns green and viewer count shows the participant.
 6. Test chat, volume/mute, invitation sharing, and **Detener transmisión**.
-7. Press **Finalizar** on the host; both clients should return to Home and the room should be destroyed.
+7. Press **Finalizar** on the host; all clients should return to Home and the room should be destroyed.
 
-The same flow works with iPhone as host (iOS 27+ system picker, or ReplayKit broadcast on earlier iOS). For older iOS, enable the broadcast extension and start the system broadcast when prompted; switch to Safari after it starts.
+The same flow works with iPhone as host (iOS 27+ system picker, or ReplayKit broadcast on earlier iOS). For older iOS, enable the broadcast extension and start the system broadcast when prompted; switch to Safari after it starts. A browser host can also share its screen with the native apps.
 
-## 6. Build and test commands
+## 7. Build and test commands
 
 ```bash
 # Server
@@ -114,6 +142,12 @@ cd server
 npm ci
 npm run typecheck
 npm test
+npm run build
+
+# Web client
+cd apps/web
+npm ci
+npm run typecheck
 npm run build
 
 # Swift logic tests (standalone macOS test target)
@@ -127,7 +161,7 @@ xcodebuild -project Tandem.xcodeproj -scheme TandemiOS -configuration Release -d
 
 `xcodegen generate` is required after adding/removing source files or changing `project.yml`. The generated project is committed for convenience; `project.yml` is the source of truth.
 
-## 7. Debug-only test helpers
+## 8. Debug-only test helpers
 
 Debug builds accept simulator/process environment variables (never compiled into Release):
 
@@ -141,7 +175,7 @@ SIMCTL_CHILD_TANDEM_DEBUG_JOIN_CODE=ABCD2345 \
   xcrun simctl launch <device-id> com.calebbrown.tandem
 ```
 
-## 8. iOS broadcast extension notes
+## 9. iOS broadcast extension notes
 
 - Extension bundle: `com.calebbrown.tandem.broadcast`.
 - App Group: `group.com.calebbrown.tandem`.

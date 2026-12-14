@@ -32,7 +32,7 @@ services:
       - "${LIVEKIT_SIGNAL_BIND:-0.0.0.0}:7880:7880/tcp"
       - "7881:7881/tcp"
       - "50000-50100:50000-50100/udp"
-      - "3478:3478/udp"
+      - "${TURN_UDP_PORT:-3478}:${TURN_UDP_PORT:-3478}/udp"
       - "50101-50200:50101-50200/udp"
     depends_on:
       redis:
