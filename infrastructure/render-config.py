@@ -34,13 +34,24 @@ def parse_env_file(path: Path) -> dict[str, str]:
 
 def main() -> int:
     values = parse_env_file(ENV_FILE)
-    values.update({key: value for key, value in os.environ.items() if key in values or key.startswith("LIVEKIT_")})
+    values.update(
+        {
+            key: value
+            for key, value in os.environ.items()
+            if key in values or key.startswith("LIVEKIT_") or key == "TURN_UDP_PORT"
+        }
+    )
     values.setdefault("TURN_UDP_PORT", "3478")
 
     required = ["LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "REDIS_PASSWORD"]
     missing = [key for key in required if not values.get(key)]
     if missing:
         print(f"Faltan variables en infrastructure/.env: {', '.join(missing)}", file=sys.stderr)
+        return 1
+
+    turn_port = values.get("TURN_UDP_PORT", "3478").strip()
+    if not turn_port.isdigit() or not 1 <= int(turn_port) <= 65535:
+        print("TURN_UDP_PORT debe ser un puerto UDP válido (1-65535).", file=sys.stderr)
         return 1
 
     if len(values["LIVEKIT_API_SECRET"]) < 32:
@@ -79,6 +90,10 @@ def main() -> int:
     OUTPUT.write_text(rendered, encoding="utf-8")
     OUTPUT.chmod(0o600)
     print(f"Configuración generada en {OUTPUT}")
+    print(
+        "Puertos a abrir/redirigir: 7881/tcp, 50000-50100/udp, "
+        f"{turn_port}/udp (TURN/STUN) y 50101-50200/udp (TURN relay)."
+    )
     return 0
 
 

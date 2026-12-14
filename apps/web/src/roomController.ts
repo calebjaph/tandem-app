@@ -61,6 +61,7 @@ export class RoomController {
   private readonly access: RoomAccess;
   private readonly stageVideo: HTMLVideoElement;
   private readonly callbacks: RoomCallbacks;
+  private readonly forceRelay: boolean;
   private readonly audioElements = new Map<Track, HTMLMediaElement>();
   private currentVideoTrack: Track | null = null;
   private pollTimer: number | undefined;
@@ -73,12 +74,18 @@ export class RoomController {
     access: RoomAccess,
     stageVideo: HTMLVideoElement,
     callbacks: RoomCallbacks,
+    options: { forceRelay: boolean } = { forceRelay: false },
   ) {
     this.apiBase = apiBase;
     this.access = access;
     this.stageVideo = stageVideo;
     this.callbacks = callbacks;
+    this.forceRelay = options.forceRelay;
     this.registerEvents();
+  }
+
+  get relayMode(): boolean {
+    return this.forceRelay;
   }
 
   get isHost(): boolean {
@@ -93,19 +100,35 @@ export class RoomController {
     this.callbacks.onPhase("connecting");
     this.callbacks.onRoster(this.buildRoster());
 
+    if (this.forceRelay) {
+      console.info(
+        "[tandem] TURN relay mode: rtcConfig.iceTransportPolicy=\"relay\". Direct host/srflx candidates are disabled.",
+      );
+    }
+
     try {
-      await this.room.connect(this.access.livekit.url, this.access.livekit.token, {
-        autoSubscribe: true,
-      });
-    } catch {
+      await this.room.connect(
+        this.access.livekit.url,
+        this.access.livekit.token,
+        this.forceRelay
+          ? {
+              autoSubscribe: true,
+              rtcConfig: { iceTransportPolicy: "relay" },
+            }
+          : { autoSubscribe: true },
+      );
+    } catch (error) {
       if (this.closed) {
         return;
       }
+      console.error("[tandem] LiveKit connect failed", error);
       this.finished = true;
       this.cleanupMedia();
       this.callbacks.onPhase("ended");
       this.callbacks.onEnded(
-        "No se pudo conectar con la sala. Revisa la red, el servidor y el enlace de LiveKit.",
+        this.forceRelay
+          ? "No se pudo conectar usando TURN (modo relay). Comprueba que TURN_UDP_PORT, el rango relay 50101-50200 y los puertos 50000-50100/udp estén abiertos y coincidan con LiveKit. Prueba también ?relay=false o el puerto ICE/TCP 7881."
+          : "No se pudo conectar con la sala. Revisa la red, el servidor y el enlace de LiveKit.",
       );
       return;
     }

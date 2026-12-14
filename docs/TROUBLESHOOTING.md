@@ -48,11 +48,15 @@ That flag is for CI compilation checks. Running on a device requires a team, sig
 
 ### LiveKit connects to signalling but video never arrives
 
+See `docs/MEDIA_CONNECTIVITY.md` for the full ICE/TURN/OPNsense runbook and the port-check script. Quick checks:
+
+- Open the web client with `?relay=1` to force TURN. If that works, the direct UDP path or OPNsense UDP forwards are the problem; if it also fails, TURN itself is unreachable or not advertised.
 - Check LiveKit logs for RTC session/ICE lines.
-- Ensure UDP ports `50000–50100` and TURN ports are reachable; test from cellular, not only the LAN.
-- Check `LIVEKIT_USE_EXTERNAL_IP`/`LIVEKIT_NODE_IP`. If the candidates show container/private IPs unreachable by clients, fix this and restart LiveKit.
+- Ensure UDP ports `50000–50100`, TURN relay `50101–50200`, and the configured TURN/UDP port are reachable; test from cellular, not only the LAN.
+- Check `LIVEKIT_USE_EXTERNAL_IP`/`LIVEKIT_NODE_IP`. If the candidates show container/private IPs unreachable by clients, fix this and restart LiveKit. Use only one of the two settings.
+- Make sure the TURN port in LiveKit (`turn.udp_port` / `TURN_UDP_PORT`) matches the OPNsense forward exactly.
 - Do not assume an HTTP reverse proxy or standard Cloudflare Tunnel carries WebRTC media. Only signalling is proxied; media needs direct ports/TURN.
-- For restrictive networks, verify embedded TURN/UDP is running and port `3478/udp` is open.
+- For restrictive networks, verify embedded TURN/UDP is running and the configured TURN port (3478 by default, 3479 in the reference deployment) is open.
 
 ### API returns HTTP 429
 

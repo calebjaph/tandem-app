@@ -21,12 +21,13 @@ export function splashTemplate(): string {
   `;
 }
 
-export function homeTemplate(): string {
+export function homeTemplate(relayMode = false): string {
   return `
     <div class="home">
       <header class="topbar">
         <a class="brand-link" href="./" aria-label="Tandem">${logo()}</a>
         <div class="topbar-actions">
+          ${relayMode ? relayPill() : ""}
           <span class="pill checking" id="service-pill">
             <span class="dot"></span>
             <span id="service-text">Comprobando servicio…</span>
@@ -144,7 +145,15 @@ export function homeTemplate(): string {
   `;
 }
 
-export function roomTemplate(isHost: boolean): string {
+function relayPill(): string {
+  return `
+    <span id="relay-pill" class="pill relay-pill" title="Modo diagnóstico: la conexión multimedia fuerza TURN (ICE relay). Usa ?relay=0 para desactivarlo.">
+      TURN forzado
+    </span>
+  `;
+}
+
+export function roomTemplate(isHost: boolean, relayMode = false): string {
   return `
     <div class="room ${isHost ? "is-host" : "is-viewer"}">
       <header class="room-topbar">
@@ -154,6 +163,7 @@ export function roomTemplate(isHost: boolean): string {
           <p id="room-meta">Anfitrión: —</p>
         </div>
         <div class="room-badges">
+          ${relayMode ? relayPill() : ""}
           <span class="pill role-pill" id="role-pill">${isHost ? "Anfitrión" : "Espectador"}</span>
           <span class="pill checking" id="connection-pill">
             <span class="dot"></span>

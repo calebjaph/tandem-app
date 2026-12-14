@@ -10,6 +10,8 @@ Status values: **PASS (automated)**, **PASS (local build/smoke)**, **NOT RUN (ph
 | Server unit/integration tests (18 tests) | `cd server && npm test` | PASS (automated) |
 | Web typecheck and production build | `cd apps/web && npm run typecheck && npm run build` | PASS (automated) |
 | Web end-to-end smoke: create/join, screen share, chat both ways, kick, end | Vite dev server + Fastify memory API + LiveKit v1.13.11 + headless Chrome 158 | PASS (local smoke) |
+| Web forced TURN relay (`?relay=1`) connecting through embedded TURN | local LiveKit with `turn.enabled`, `?relay=1`, headless Chrome | NOT RUN (headless Chrome gathered no loopback TURN candidates; verify against a public TURN address) |
+| Port diagnostic script | `infrastructure/diagnostics/check-media-ports.sh` from an external network | NOT RUN (external network required) |
 | Swift logic tests (4 tests) | `cd apps/apple && xcodebuild -project Tandem.xcodeproj -scheme TandemTests -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test` | PASS (automated) |
 | iOS Debug simulator build | `xcodebuild -project Tandem.xcodeproj -scheme TandemiOS -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' CODE_SIGNING_ALLOWED=NO build` | PASS (local build/smoke) |
 | iOS Release device build | same, `-configuration Release -destination 'generic/platform=iOS'` | PASS (local build/smoke) |
@@ -98,7 +100,7 @@ Steps:
 5. Refresh the browser tab while in a room; verify the session resumes (until the token/room expires).
 6. Repeat on Windows Chrome/Edge and check whether system audio is captured for a shared screen/window (browser-dependent).
 
-Expected: video/audio/chat work across web and Apple clients; roles are enforced; ended/kicked states show an overlay; no background capture after leaving. Status: **PASS (local smoke)** for steps 1–5 in headless Chrome; **NOT RUN (physical)** for cross-browser/system-audio checks.
+Expected: video/audio/chat work across web and Apple clients; roles are enforced; ended/kicked states show an overlay; no background capture after leaving. Status: **PASS (local smoke)** for steps 1–5 in headless Chrome; **NOT RUN (physical)** for cross-browser/system-audio checks. Forced TURN (`?relay=1`) and its **TURN forzado** indicator were added; verify the actual relay path against the public deployment because headless Chrome did not gather loopback TURN candidates locally.
 
 ## Release readiness checklist
 

@@ -41,7 +41,7 @@ The Xcode project is generated from `apps/apple/project.yml` with XcodeGen 2.46.
 - macOS ScreenCaptureKit capture of displays/windows with quality selection and system-audio option.
 - iOS 27 in-process ScreenCaptureKit system picker, plus a ReplayKit Broadcast Upload Extension for iOS 17–26.
 - LiveKit video publication, remote rendering, H.264 preference, adaptive stream, dynacast, automatic reconnect.
-- Web client: create/join rooms, screen-share hosting via `getDisplayMedia`, chat, roster, voice microphone, local volume, invite links (`?code=...`), host end/kick, and session resume after refresh.
+- Web client: create/join rooms, screen-share hosting via `getDisplayMedia`, chat, roster, voice microphone, local volume, invite links (`?code=...`), host end/kick, session resume after refresh, and a forced-TURN diagnostic mode (`?relay=1`).
 - Live data-channel chat, optional two-way voice microphones, participant roster, invite sharing (`tandem://join?code=...`), local volume/mute.
 - Explicit connection/capture state, error banners, reconnect and room-ended overlays.
 - Diagnostics hidden behind five taps on the version in Settings.
@@ -104,6 +104,7 @@ xcodebuild -project Tandem.xcodeproj -scheme TandemiOS -configuration Release -d
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Local setup](docs/SETUP.md)
+- [Media/network diagnostics](docs/MEDIA_CONNECTIVITY.md)
 - [Server deployment](docs/DEPLOYMENT.md)
 - [New public-IP VPS runbook](docs/VPS_DEPLOYMENT.md)
 - [TestFlight](docs/TESTFLIGHT.md)

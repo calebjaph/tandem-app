@@ -152,6 +152,13 @@ svg {
   background: var(--danger);
 }
 
+.pill.relay-pill {
+  color: var(--warning);
+  border-color: rgba(230, 180, 80, 0.35);
+  background: rgba(230, 180, 80, 0.08);
+  cursor: help;
+}
+
 .ghost-button {
   display: inline-flex;
   align-items: center;

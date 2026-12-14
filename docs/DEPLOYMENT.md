@@ -14,8 +14,8 @@ This document describes a single-node Ubuntu deployment with Docker Compose, Liv
   - `80/tcp`, `443/tcp` (Apache/Caddy + TLS)
   - `7881/tcp` (LiveKit ICE/TCP fallback)
   - `50000–50100/udp` (LiveKit RTC)
-  - `3478/udp` (embedded TURN/UDP; configurable with `TURN_UDP_PORT`)
-  - `50101–50200/udp` (embedded TURN relay range)
+  - the configured TURN/UDP port (`TURN_UDP_PORT`, default `3478`; the reference OPNsense setup uses `3479`)
+  - `50101–50200/udp` (embedded TURN relay range; required for forced relay/RFC 6062-less TURN)
 - Do **not** publish Redis. Do not rely on a normal HTTP reverse proxy or Cloudflare Tunnel to carry WebRTC UDP media; it only proxies signalling. Media must reach the LiveKit node directly.
 
 ## 2. Configure production values
@@ -139,7 +139,7 @@ Expected API health: `status: ok` with Redis and LiveKit healthy. A `degraded` r
 
 `tandem.browncorps.com` currently resolves to Cloudflare. That is fine for the HTTPS API and WSS signalling, but:
 
-- Cloudflare does not proxy WebRTC UDP media. Keep `7881/tcp`, `50000-50100/udp`, `3478/udp`, and `50101-50200/udp` open directly to the LiveKit host/public IP.
+- Cloudflare does not proxy WebRTC UDP media. Keep `7881/tcp`, `50000-50100/udp`, the configured TURN/UDP port (`TURN_UDP_PORT`), and `50101-50200/udp` open directly to the LiveKit host/public IP.
 - No second subdomain is required with the recommended `/livekit` path. Cloudflare WebSocket support on `tandem.browncorps.com` is sufficient for signalling; media still needs the direct ports. If you prefer a separate hostname, `infrastructure/apache/livekit.conf` remains available as an alternative.
 - If the origin is reachable only through a Cloudflare Tunnel and has no public IP/ports, LiveKit media will not work. Use a host with a public IP/port mapping or LiveKit Cloud.
 - When Cloudflare proxies the API, configure `mod_remoteip` with `CF-Connecting-IP` and Cloudflare's current IP ranges so the API rate limiter sees real client IPs.
@@ -173,6 +173,7 @@ Build-time settings:
 - Same origin as the API: leave `VITE_DEFAULT_SERVER_URL` empty. The client defaults to its own origin and calls `/api/...`.
 - Separate origin: build with `VITE_DEFAULT_SERVER_URL=https://api.example.com`, serve `apps/web/dist` from the web host, and set the matching `CORS_ORIGINS=https://watch.example.com` in `infrastructure/.env`. Restart the API after changing CORS.
 - Set `PUBLIC_APP_URL` to the web origin if native-host invites should open in the browser.
+- Forced TURN is available per tab with `?relay=1`; a build-wide default is `VITE_FORCE_RELAY=true`. Use it to diagnose UDP-blocked networks, not as an unconditional production setting unless relay capacity is sized for it. See `docs/MEDIA_CONNECTIVITY.md`.
 
 Docker option:
 
@@ -196,7 +197,7 @@ LiveKit logs should show participant sessions and ICE connectivity. If candidate
 
 ## 7. TURN and restrictive networks
 
-The stack enables LiveKit's embedded TURN/UDP on `3478` with a relay range (`50101–50200/udp`). This covers networks that block direct UDP without requiring a separate coturn deployment.
+The stack enables LiveKit's embedded TURN/UDP on the configured `TURN_UDP_PORT` (`3478` by default; the reference OPNsense deployment uses `3479`) with a relay range (`50101–50200/udp`). This covers networks that block direct UDP without requiring a separate coturn deployment. The TURN port must match the firewall/NAT rule exactly; force it from the web client with `?relay=1` to verify. See `docs/MEDIA_CONNECTIVITY.md`.
 
 TURN/TLS (best for corporate firewalls) needs TLS certificates and a listener on port 443. That conflicts with Caddy's HTTPS listener unless you use a separate public IP/L4 load balancer or another port that clients are willing to reach. If you need it, follow LiveKit's official TURN/TLS guide and add:
 

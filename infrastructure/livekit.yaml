@@ -6,9 +6,12 @@
 port: 7880
 
 rtc:
+  # Forward this TCP port too: it is the ICE/TCP fallback when UDP is blocked.
   tcp_port: 7881
+  # Forward exactly this UDP range (one port per ICE session).
   port_range_start: 50000
   port_range_end: 50100
+  # Use exactly one of use_external_ip=true or node_ip (not both).
   use_external_ip: ${LIVEKIT_USE_EXTERNAL_IP}
   __NODE_IP_LINE__
 
@@ -18,9 +21,17 @@ redis:
 
 turn:
   enabled: true
+  # Must match TURN_UDP_PORT and the firewall/NAT rule (also serves STUN).
   udp_port: ${TURN_UDP_PORT}
+  # Forward this relay range to the LiveKit host as well; TURN allocations use it.
   relay_range_start: 50101
   relay_range_end: 50200
+  # Optional TURN/TLS for restrictive networks: needs a TURN domain + cert and
+  # a dedicated TCP port/address. See docs/MEDIA_CONNECTIVITY.md before enabling.
+  # tls_port: 443
+  # domain: turn.example.com
+  # cert_file: /etc/livekit/turn.crt
+  # key_file: /etc/livekit/turn.key
 
 keys:
   "${LIVEKIT_API_KEY}": "${LIVEKIT_API_SECRET}"

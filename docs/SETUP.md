@@ -111,6 +111,7 @@ Open `http://127.0.0.1:5173` in Chrome or Edge.
 2. To host, press **Compartir pantalla** and choose a screen, window, or tab in the browser picker. System audio depends on the browser/OS; if it is unavailable, sharing continues as video-only with a notice.
 3. The room is interoperable with the Apple clients: a web viewer can watch a Mac/iOS host, and a Mac/iOS viewer can watch a web host. Chat, voice, kick, and room ending work across clients.
 4. The active session is kept in `sessionStorage` so a refresh can resume the room; it is cleared on leave, end, or kick.
+5. For restrictive networks, append `?relay=1` to force TURN (`rtcConfig.iceTransportPolicy = "relay"`). The room shows a **TURN forzado** pill. Use `?relay=0` to override, or build with `VITE_FORCE_RELAY=true`. See `docs/MEDIA_CONNECTIVITY.md` if media never connects.
 
 For a production build:
 

@@ -7,6 +7,7 @@ import {
   joinRoom,
   normalizeServerUrl,
 } from "./api";
+import { resolveConnectionOptions } from "./connectionOptions";
 import { icons } from "./icons";
 import { homeTemplate, roomTemplate, splashTemplate } from "./markup";
 import {
@@ -35,6 +36,7 @@ if (!appElement) {
 const app: HTMLDivElement = appElement;
 
 let settings = loadSettings();
+const connectionOptions = resolveConnectionOptions();
 let controller: RoomController | null = null;
 let toastTimer: number | undefined;
 let soundVolume = 100;
@@ -155,7 +157,7 @@ function renderHome(notice?: string): void {
   sharingState = false;
   hostRoom = false;
   document.title = "Tandem — Mira juntos";
-  app.innerHTML = homeTemplate();
+  app.innerHTML = homeTemplate(connectionOptions.forceRelay);
   wireHome();
   void refreshServiceStatus();
   if (notice) {
@@ -391,7 +393,7 @@ function openRoom(access: RoomAccess, serverUrl: string): void {
   sharingState = false;
 
   document.title = `${access.room.name} · Tandem`;
-  app.innerHTML = roomTemplate(hostRoom);
+  app.innerHTML = roomTemplate(hostRoom, connectionOptions.forceRelay);
 
   const title = byId<HTMLElement>("room-title");
   if (title) {
@@ -414,6 +416,7 @@ function openRoom(access: RoomAccess, serverUrl: string): void {
     access,
     stageVideo,
     buildCallbacks(access),
+    { forceRelay: connectionOptions.forceRelay },
   );
   void controller.connect();
 }
@@ -843,6 +846,12 @@ function appendChat(item: ChatItem): void {
 }
 
 async function boot(): Promise<void> {
+  if (connectionOptions.forceRelay) {
+    console.info(
+      `[tandem] TURN relay mode enabled via ${connectionOptions.source ?? "unknown"}.`,
+    );
+  }
+
   const params = new URLSearchParams(window.location.search);
   const requestedCode = params.get("code")?.trim() ?? "";
   const stored = loadSession();
